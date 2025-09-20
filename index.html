@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRODUKGAASTORE - Daftar Produk</title>
+    <style>
+        /* Variabel warna tema biru */
+        :root {
+            --primary-color: #1a4b8c;
+            --secondary-color: #2a6fc7;
+            --accent-color: #3b8ee3;
+            --light-color: #e8f4ff;
+            --dark-color: #0a2a53;
+            --shadow-color: rgba(26, 75, 140, 0.3);
+        }
+        
+        /* Reset dan gaya dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-color) 0%, #c9e6ff 100%);
+            color: var(--dark-color);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            transform: perspective(800px) rotateX(10deg);
+            transition: transform 0.5s;
+        }
+        
+        header:hover {
+            transform: perspective(800px) rotateX(0deg);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            text-shadow: 3px 3px 0 var(--shadow-color), 
+                         6px 6px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        /* Grid produk */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            perspective: 1000px;
+        }
+        
+        /* Kartu produk */
+        .product-card {
+            background: linear-gradient(145deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 20px var(--shadow-color);
+            transform-style: preserve-3d;
+            transition: transform 0.5s, box-shadow 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0.2),
+                rgba(255, 255, 255, 0)
+            );
+            transform: rotate(30deg);
+            z-index: 1;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px) rotateY(5deg) scale(1.03);
+            box-shadow: 0 15px 30px var(--shadow-color);
+        }
+        
+        .product-name {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 0 var(--dark-color);
+        }
+        
+        .product-price {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--light-color);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .product-desc {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+            line-height: 1.5;
+        }
+        
+        .product-note {
+            font-style: italic;
+            opacity: 0.9;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Kategori produk */
+        .category {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent-color);
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            transform: perspective(400px) rotateX(5deg);
+            text-shadow: 2px 2px 0 var(--light-color);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+        
+        /* Efek 3D untuk beberapa elemen khusus */
+        .special-card {
+            background: linear-gradient(145deg, var(--accent-color), var(--dark-color));
+        }
+        
+        .special-card::after {
+            content: 'HOT';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            font-weight: bold;
+            border-radius: 0 15px 0 15px;
+            transform: translateZ(20px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Responsivitas */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PRODUKGAASTORE</h1>
+            <p class="subtitle">Daftar Produk dan Layanan Terbaru</p>
+        </header>
+        
+        <h2 class="category">Nika Services</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <h3 class="product-name">SC Nika</h3>
+                <div class="product-price">35k</div>
+                <p class="product-desc">No Up</p>
+            </div>
+            
+            <div class="product-card">
+                <h3 class="product-name">SC Nika</h3>
+                <div class="product-price">40k</div>
+                <p class="product-desc">1× up</p>
+            </div>
+            
+            <div class="product-card special-card">
+                <h3 class="product-name">SC Nika</h3>
+                <div class="product-price">50k</div>
+                <p class="product-desc">Free up Selamanya</p>
+            </div>
+            
+            <div class="product-card">
+                <h3 class="product-name">Panel</h3>
+                <div class="product-desc">1gb-unli</div>
+                <p class="product-note">Harga pm je</p>
+            </div>
+            
+            <div class="product-card">
+                <h3 class="product-name">Reseller Nika</h3>
+                <div class="product-price">90k</div>
+            </div>
+        </div>
+        
+        <h2 class="category">Ambcrashh Services</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <h3 class="product-name">SC Ambcrashh</h3>
+                <div class="product-price">15k</div>
+                <p class="product-desc">No Up</p>
+            </div>
+            
+            <div class="product-card">
+                <h3 class="product-name">Free up</h3>
+                <div class="product-price">25k</div>
+                <p class="product-desc">1× up</p>
+            </div>
+            
+            <div class="product-card">
+                <h3 class="product-name">Free up Permanent</h3>
+                <div class="product-price">40k</div>
+            </div>
+        </div>
+        
+        <h2 class="category">Lainnya</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <h3 class="product-name">Akun FF/ML</h3>
+                <p class="product-desc">Tersedia berbagai akun game</p>
+            </div>
+            
+            <div class="product-card">
+                <h3 class="product-name">Top Up All Game</h3>
+                <p class="product-desc">List ke pm</p>
+            </div>
+            
+            <div class="product-card">
+                <h3 class="product-name">JP/Need</h3>
+            </div>
+            
+            <div class="product-card">
+                <h3 class="product-name">Rekber/Mc</h3>
+                <p class="product-desc">Layanan rekber tersedia</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 PRODUKGAASTORE - All Rights Reserved</p>
+        </footer>
+    </div>
+</body>
+</html>
